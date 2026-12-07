@@ -59,6 +59,14 @@ extern "C" {
 
     SCREENCAPTURE_API int8_t* screen_capture(int16_t x, int16_t y, uint16_t width, uint16_t height);
 
+#if defined(__linux__)
+    /* Capture on the default X11 screen. The result contains width * height
+     * packed 0x00RRGGBB pixels in top-to-bottom row order. The caller must
+     * free the result. Returns NULL on failure.
+     */
+    SCREENCAPTURE_API int32_t* screen_capture_rgb(int16_t x, int16_t y, uint16_t width, uint16_t height);
+#endif
+
     SCREENCAPTURE_API void screen_set_log_callback(screen_log_callback_t callback);
 
 #ifdef __cplusplus
